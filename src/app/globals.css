@@ -1,8 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf9f6;
+  --foreground: #1c211f;
+
+  /* Brand: deep Scandinavian teal — trustworthy, calm, not clinical */
+  --color-brand-50: #f1f8f6;
+  --color-brand-100: #dcece5;
+  --color-brand-200: #b7d9cc;
+  --color-brand-300: #8bc0ac;
+  --color-brand-400: #5aa287;
+  --color-brand-500: #38846b;
+  --color-brand-600: #276b56;
+  --color-brand-700: #205747;
+  --color-brand-800: #1b463a;
+  --color-brand-900: #163a31;
+  --color-brand-950: #0a201a;
+
+  /* Warm neutral scale for backgrounds/surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f4f0;
+  --color-surface-sunken: #efede7;
+  --color-border-subtle: #e7e4dc;
+
+  --color-accent-amber: #b5842a;
+  --color-accent-rose: #b5473f;
 }
 
 @theme inline {
@@ -10,17 +32,63 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-brand-50: var(--color-brand-50);
+  --color-brand-100: var(--color-brand-100);
+  --color-brand-200: var(--color-brand-200);
+  --color-brand-300: var(--color-brand-300);
+  --color-brand-400: var(--color-brand-400);
+  --color-brand-500: var(--color-brand-500);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-700: var(--color-brand-700);
+  --color-brand-800: var(--color-brand-800);
+  --color-brand-900: var(--color-brand-900);
+  --color-brand-950: var(--color-brand-950);
+
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-accent-amber: var(--color-accent-amber);
+  --color-accent-rose: var(--color-accent-rose);
+
+  --animate-fade-in: fade-in 0.35s ease-out;
+  --animate-slide-up: slide-up 0.3s ease-out;
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-subtle) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-subtle);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }
